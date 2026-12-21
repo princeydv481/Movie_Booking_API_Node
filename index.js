@@ -1,8 +1,8 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const env = require('dotenv');
-
 const mongoose = require('mongoose');
+const Movie = require('./models/movie.model');
 
 env.config();
 const app = express();
@@ -28,6 +28,18 @@ app.listen(process.env.PORT, async () => {
     try {
         await mongoose.connect(process.env.DB_URL); // connected to mongo server
         console.log("connected");
+        /* await Movie.create({
+            name: "Baccha Party",
+            description: "Baccha Party is a comedy movie",
+            casts: ["Raju", "Shyam", "Babu Rao"],
+            trailerUrl: "https://youtube.com/watch?v=example",
+            language: "Hindi",
+            releaseDate: "2025-10-10",
+            director: "Sanket",
+            releaseStatus: "RELEASED"
+        });
+        console.log("Movie created successfully");
+        */
         
         
     } catch (err) {
