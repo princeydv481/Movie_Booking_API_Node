@@ -1,8 +1,20 @@
 const Movie = require('../models/movie.model');
 
 const createMovie = async(data) => {
-    const movie = await Movie.create(data);
-    return movie;
+    try {
+        const movie = await Movie.create(data);
+        return movie;
+    } catch (error) {
+        if(error.name == 'ValidationError'){
+            let err = {};
+            Object.keys(error.errors).forEach((key) => {
+                err[key] = error.errors[key].message;                
+            });
+            return { err, code: 422};
+        }
+        throw error;
+        
+    }
 }
 
 const getMovieById = async(id) => {
