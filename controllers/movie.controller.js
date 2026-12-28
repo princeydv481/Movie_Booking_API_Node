@@ -1,42 +1,24 @@
 const Movie = require('../models/movie.model');
 const movieServices = require('../services/movie.service.js')
+const {successResponseBody, errorResponseBody} = require('../utils/responsebody.js')
 
 /**
  * controller fumction to create a new movie
  *  @returns movie created
  */
 
-const errorResponseBody = {
-    err: "",
-    data: {},
-    message: 'Something went wrong we cannot process request!',
-    success: false
-}
-
-const successResponseBody = {
-    err: "",
-    data: {},
-    message: 'Successfully processed the request',
-    success: true
-}
 
 const createMovie = async (req, res) => {
     try{
-        const movie = await Movie.create(req.body);
-        return res.status(201).json({
-            success: true,
-            error: {},
-            data: movie,
-            message: 'Successfully created a new movie',
-        })
+        const movie = await movieServices.createMovie(req.body);
+
+        successResponseBody.data = movie;
+        successResponseBody.message = "Successfully created the movie";
+
+        return res.status(201).json(successResponseBody)
     } catch (err) {
         console.log(err);
-        return res.status(500).json({
-            success: false,
-            error: err,
-            data: {},
-            message: 'Something went wrong'
-        });
+        return res.status(500).json(errorResponseBody);
         
     }
 };
@@ -49,6 +31,7 @@ const getMovie = async (req, res) => {
             return res.status(response.code).json(errorResponseBody)
         }
         successResponseBody.data = response;
+        successResponseBody.message = "Successfully fetched the movie details"
         return res.status(200).json(successResponseBody)
     } catch (err) {
         console.log(err);
