@@ -25,7 +25,7 @@ app.get('/home', (req, res) => {
 
 app.listen(process.env.PORT, async () => {
     // this callback gets executed, once we successfully start the server on the given
-    console.log(`Server is running on port ${process.env.PORT}`);
+    console.log(`Server is running on port ${process.env.PORT}  !!!`);
 
     try {
         await mongoose.connect(process.env.DB_URL); // connected to mongo server
