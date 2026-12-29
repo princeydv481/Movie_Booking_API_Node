@@ -33,8 +33,42 @@ const deleteMovie = async(id) => {
     return response;
 }
 
+const updateMovie = async(id, data) => {
+    try {
+        const movie = await Movie.findByIdAndUpdate(id, data, {new:true, runValidators:true});
+        return movie;
+    } catch (error) {
+        if(error.name == 'ValidationError'){
+            let err = {};
+            Object.keys(error.errors).forEach((key) => {
+                err[key] = error.errors[key].message;                
+            });
+            return { err, code: 422};
+        }
+        throw error;
+        
+    }
+}
+
+const fetchMovies = async(filter) => {
+    let query = {};
+    if(filter.name){
+        query.name = filter.name;
+    }
+    let movies = await Movie.find(query);
+    if(!movies){
+        return {
+            err: 'Not able to find queried movie(s)',
+            code: 404
+        };
+    }
+    return movies;
+};
+
 module.exports = {
     createMovie,
     getMovieById,
-    deleteMovie
+    deleteMovie,
+    updateMovie,
+    fetchMovies
 };

@@ -60,8 +60,46 @@ const deleteMovie = async (req, res) => {
     }
 };
 
+
+const updateMovie = async(req, res) => {
+    try {
+        const response = await movieServices.updateMovie(req.params.id, req.body);
+        if(response.err){
+            errorResponseBody.err = response.err;
+            errorResponseBody.message = "The update we are trying to apply, doesn't apply to the schema"
+            return res.status(response.code).json(errorResponseBody)
+        }
+        successResponseBody.data = response;
+        return res.status(200).json(successResponseBody);
+    } catch (err) {
+        console.log(err);
+        errorResponseBody = err;
+        return res.status(500).json(errorResponseBody);
+        
+    }
+}
+
+const getMovies = async(req, res) => {
+    try {
+        const response = await movieServices.fetchMovies(req.query);
+        if(response.err){
+            errorResponseBody.err = response.err;
+            return res.status(response.code).json(errorResponseBody);
+        }
+        successResponseBody.data = response;
+        return res.status(200).json(successResponseBody);
+    } catch (err) {
+        console.log(err);
+        errorResponseBody.err = err;
+        return res.status(500).json(errorResponseBody);
+        
+    }
+}
+
 module.exports = {
     createMovie,
     deleteMovie,
-    getMovie
+    getMovie,
+    getMovies,
+    updateMovie
 }
