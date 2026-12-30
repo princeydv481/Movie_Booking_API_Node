@@ -17,6 +17,23 @@ const createTheatre = async (data) => {
     }
 }
 
+const deleteTheatre = async (id) => {
+    try {
+        const response = await Theatre.findByIdAndDelete(id);
+        if(!response){
+            return{
+                err: 'Cannot fetch any theatre with given id',
+                code: 404
+            }
+        }
+        return response;
+    } catch (error) {
+        console.log(error);
+        throw error;
+        
+    }
+}
+
 const getTheatre = async (id) => {
     try {
         const response = await Theatre.findById(id);
@@ -47,5 +64,7 @@ const getAllTheatre = async () => {
 
 module.exports = {
     createTheatre,
-    getTheatre
+    deleteTheatre,
+    getTheatre,
+    getAllTheatre
 }

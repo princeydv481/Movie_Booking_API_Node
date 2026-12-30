@@ -18,6 +18,27 @@ const create = async (req, res) => {
         return res.status(500).json(errorResponseBody);
     }
 }
+
+const destroy = async(req, res) => {
+    try {
+        const response = await theatreService.deleteTheatre(req.params.id);
+
+        if(response.err){
+            errorResponseBody.err = response.err;
+            return res.status(response.code).json(errorResponseBody);
+        }
+
+        successResponseBody.message = "Successfully deleted theatre of requested id";
+        successResponseBody.data = response;
+
+        return res.status(200).json(successResponseBody);
+    } catch (error) {
+        errorResponseBody.err = error;
+        return res.status(500).json(errorResponseBody);
+    }
+}
+
+
 const getTheatre = async(req, res) => {
     try {
         const response = await theatreService.getTheatre(req.params.id);
@@ -51,6 +72,7 @@ const getAllTheatre = async(req, res) => {
 
 module.exports = {
     create,
+    destroy,
     getTheatre,
     getAllTheatre
 }
