@@ -4,6 +4,11 @@ const {successResponseBody, errorResponseBody} = require('../utils/responsebody'
 const create = async (req, res) => {
     try {
         const response = await theatreService.createTheatre(req.body);
+        if(response.err){
+            errorResponseBody.err = response.err;
+            errorResponseBody.message = 'Validation Error on few required parameters';
+            return res.status(response.code).json(errorResponseBody);
+        }
         successResponseBody.data = response;
         successResponseBody.message = 'Theatre successfully created!'
         return res.status(201).json(successResponseBody);
