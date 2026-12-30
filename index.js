@@ -3,6 +3,7 @@ const bodyParser = require('body-parser');
 const env = require('dotenv');
 const mongoose = require('mongoose');
 const MovieRoutes = require('./routes/movie.routes');
+const TheatreRoutes = require('./routes/theatre.routes')
 
 env.config();
 const app = express();
@@ -12,6 +13,7 @@ app.use(bodyParser.urlencoded({extended : true}));
 app.use(bodyParser.json());
 
 MovieRoutes(app); // invoking movie routes
+TheatreRoutes(app); // invoking theatre routes
 
 app.get('/home', (req, res) => {
     console.log("Hitting /home");

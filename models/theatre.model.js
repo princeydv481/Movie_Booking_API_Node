@@ -25,4 +25,4 @@ const theatreSchema = new mongoose.Schema({
 
 const Theatre = mongoose.model('Theatre', theatreSchema);
 
-model.exports = Theatre;
+module.exports = Theatre;
