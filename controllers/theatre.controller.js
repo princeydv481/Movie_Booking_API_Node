@@ -18,7 +18,26 @@ const create = async (req, res) => {
         return res.status(500).json(errorResponseBody);
     }
 }
+const getTheatre = async(req, res) => {
+    try {
+        const response = await theatreService.getTheatre(req.params.id);
+        if(response.err){
+            errorResponseBody.err = response.err;
+            return res.status(response.code).json(errorResponseBody);
+        }
+        successResponseBody.data = response;
+        successResponseBody.message = 'Successfully fetched theatre data of given id';
+        return res.status(200).json(successResponseBody);
+    } catch (error) {
+        console.log(error);
+        errorResponseBody.err = error;
+
+        return res.status(500).json(errorResponseBody);
+        
+    }
+}
 
 module.exports = {
     create,
+    getTheatre
 }
