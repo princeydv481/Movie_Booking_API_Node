@@ -29,8 +29,20 @@ const getMovieById = async(id) => {
 }
 
 const deleteMovie = async(id) => {
-    const response = await Movie.findByIdAndDelete(id);
-    return response;
+    try {
+        const response = await Movie.findByIdAndDelete(id);
+        if(!response){
+            return{
+                err: "No movie found of requested ID",
+                code: 404
+            }
+        }
+        return response;
+    } catch (error) {
+        console.log(error);
+        return error;
+        
+    }
 }
 
 const updateMovie = async(id, data) => {
