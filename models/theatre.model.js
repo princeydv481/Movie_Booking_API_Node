@@ -21,7 +21,14 @@ const theatreSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    address: String
+    address: String,
+/**
+ *     
+    movie:{
+        type: [mongoose.Schema.Type.ObjectId],
+        ref: 'Movie'
+    }
+ */
 }, {timestamps:true});
 
 const Theatre = mongoose.model('Theatre', theatreSchema);

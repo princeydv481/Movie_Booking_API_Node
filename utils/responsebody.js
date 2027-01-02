@@ -1,18 +1,24 @@
+/**
+ * This object will be used as a template for building error responses
+ */
 const errorResponseBody = {
-    err: "",
+    err: {},
     data: {},
-    message: 'Something went wrong we cannot process request!',
+    message: 'Something went wrong, cannot process the request',
     success: false
-}
+};
 
+/**
+ * This object will be used as a template for building success responses
+ */
 const successResponseBody = {
-    err: "",
+    err: {},
     data: {},
     message: 'Successfully processed the request',
     success: true
-}
+};
 
- module.exports = {
-    successResponseBody,
-    errorResponseBody
- }
+module.exports = {
+    errorResponseBody,
+    successResponseBody
+};

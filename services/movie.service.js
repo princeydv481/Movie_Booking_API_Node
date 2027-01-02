@@ -1,76 +1,94 @@
 const Movie = require('../models/movie.model');
 
-const createMovie = async(data) => {
+/**
+ * @param data -> object containing details of the new movie to be created
+ * @returns -> returns the new movie object created
+ */
+const createMovie = async (data) => {
     try {
         const movie = await Movie.create(data);
         return movie;
     } catch (error) {
-        if(error.name == 'ValidationError'){
+        if (error.name == 'ValidationError') {
             let err = {};
             Object.keys(error.errors).forEach((key) => {
-                err[key] = error.errors[key].message;                
+                err[key] = error.errors[key].message;
             });
-            return { err, code: 422};
+            return { err, code: 422 };
         }
         throw error;
-        
     }
-}
+};
 
-const getMovieById = async(id) => {
-    const movie = await Movie.findById(id);
-    if(!movie){
-        return{
-            err: "No movie found with corresponding id.",
-            code: 404
-        }
-    };
-    return movie;
-}
-
-const deleteMovie = async(id) => {
+/**
+ * @param id -> id which will be used to identify the movie to be deleted
+ * @returns -> object containing details of the movie deleted
+ */
+const deleteMovie = async (id) => {
     try {
         const response = await Movie.findByIdAndDelete(id);
-        if(!response){
-            return{
-                err: "No movie found of requested ID",
+        if (!response) {
+            return {
+                err: "No movie record found for the id provided",
                 code: 404
-            }
+            };
         }
         return response;
     } catch (error) {
         console.log(error);
-        return error;
-        
+        throw error;
     }
-}
+};
 
-const updateMovie = async(id, data) => {
+/**
+ * @param id -> id which will be used to identify the movie to be fetched
+ * @returns -> object containing movie fetched
+ */
+const getMovieById = async (id) => {
+    const movie = await Movie.findById(id);
+    if (!movie) {
+        return {
+            err: "No movie found with corresponding id.",
+            code: 404
+        };
+    }
+    return movie;
+};
+
+/**
+ * @param id -> id which will be used to identify the movie to be updated
+ * @param data -> object that contains actual data which is to be updated in the db
+ * @returns -> returns the new updated movie details
+ */
+const updateMovie = async (id, data) => {
     try {
-        const movie = await Movie.findByIdAndUpdate(id, data, {new:true, runValidators:true});
+        const movie = await Movie.findByIdAndUpdate(id, data, { new: true, runValidators: true });
         return movie;
     } catch (error) {
-        if(error.name == 'ValidationError'){
+        if (error.name == 'ValidationError') {
             let err = {};
             Object.keys(error.errors).forEach((key) => {
-                err[key] = error.errors[key].message;                
+                err[key] = error.errors[key].message;
             });
-            return { err, code: 422};
+            return { err, code: 422 };
         }
         throw error;
-        
     }
-}
+};
 
-const fetchMovies = async(filter) => {
+/**
+ * @param filter -> filter will help us in filtering out data based on the conditions it contains
+ * @returns -> returns an object containing all the movies fetched based on the filter
+ */
+const fetchMovies = async (filter) => {
     let query = {};
-    if(filter.name){
+    if (filter.name) {
         query.name = filter.name;
     }
-    let movies = await Movie.find(query);
-    if(!movies){
+    const movies = await Movie.find(query);
+    if (!movies) {
         return {
-            err: 'Not able to find queried movie(s)',
+            err: "Not able to find the queried movies",
             code: 404
         };
     }
